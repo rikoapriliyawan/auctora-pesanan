@@ -17,3 +17,5 @@ Route::prefix('v1')->group(function () {
 require __DIR__.'/checkout.php';
 
 require __DIR__.'/transfer.php';
+
+require __DIR__.'/pengiriman.php';
