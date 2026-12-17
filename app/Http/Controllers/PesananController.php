@@ -113,6 +113,9 @@ class PesananController extends Controller
             'id' => $p->id,
             'nama_pelanggan' => $p->nama_pelanggan,
             'total' => $p->total,
+            'status' => $p->dibuat_oleh === 'toko-online'
+                ? DB::table('detail_online')->where('pesanan_id', $p->id)->value('status')
+                : null,
             'dibuat_oleh' => $p->dibuat_oleh,
             'dibuat_pada' => $p->created_at->toIso8601ZuluString(),
             'item' => $p->item->map(fn ($i) => [

@@ -13,3 +13,5 @@ Route::prefix('v1')->group(function () {
         Route::get('/pesanan', [PesananController::class, 'index']);
     });
 });
+
+require __DIR__.'/checkout.php';
